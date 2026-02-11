@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Proiecte realizate – Condru Construct</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proiecte realizate de Condru Construct: reparații, demolări, betonare și construcții de la zero.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <header>
+    <div class="top-bar">
+      <div class="top-bar-left">Construcții & demolări în toată Moldova</div>
+      <div class="top-bar-right">
+        <span>Tel: +373 68 431 905</span>
+        <span>Email: condru01@gmail.com</span>
+        <a href="contact.html" class="top-bar-cta">Solicită ofertă</a>
+      </div>
+    </div>
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">CC</div>
+        <div>
+          <div class="logo-text-main">Condru Construct</div>
+          <div class="logo-text-sub">Construcții • Demolări • Renovări</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Acasă</a>
+        <a href="despre.html">Despre noi</a>
+        <div class="nav-item nav-item-services">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Servicii ▾</button>
+          <div class="nav-dropdown mega-dropdown">
+            <a href="servicii.html" class="mega-header-link">Vezi toate serviciile</a>
+            <div class="mega-body">
+              <div class="mega-categories" aria-label="Categorii servicii">
+                <button type="button" class="mega-category" data-category="reparatii">Reparații</button>
+                <button type="button" class="mega-category" data-category="demolare">Demolare</button>
+                <button type="button" class="mega-category" data-category="betonare">Betonare</button>
+                <button type="button" class="mega-category" data-category="casa-zero">Casă de la zero</button>
+              </div>
+              <div class="mega-panels">
+                <div class="mega-panel" data-panel="reparatii">
+                  <h4 class="mega-panel-title">Reparații</h4>
+                  <div class="mega-links">
+                    <a href="servicii-reparatii-la-cheie.html">Reparații la cheie</a>
+                    <a href="servicii-demolari-interioare-decopertari.html">Demolări interioare (decopertări)</a>
+                    <a href="servicii-tencuieli.html">Tencuieli</a>
+                    <a href="servicii-gletuiri.html">Gletuiri</a>
+                    <a href="servicii-vopsiri.html">Vopsiri</a>
+                    <a href="servicii-finisaje-bai-bucatarii.html">Finisaje băi & bucătării</a>
+                  </div>
+                </div>
+                <div class="mega-panel" data-panel="demolare">
+                  <h4 class="mega-panel-title">Demolare</h4>
+                  <div class="mega-links">
+                    <a href="servicii-demolare-casa.html">Demolare casă</a>
+                    <a href="servicii-demolare-anexe.html">Demolare anexe</a>
+                    <a href="servicii-demolari-interioare-apartamente-birouri.html">Demolări interioare apartamente / birouri</a>
+                    <a href="servicii-taieri-decopertari-beton-sape.html">Tăieri și decopertări beton / șape</a>
+                  </div>
+                </div>
+                <div class="mega-panel" data-panel="betonare">
+                  <h4 class="mega-panel-title">Betonare</h4>
+                  <div class="mega-links">
+                    <a href="servicii-betonare-fundatii.html">Fundații</a>
+                    <a href="servicii-placi-beton.html">Plăci beton</a>
+                    <a href="servicii-scari-rampe.html">Scări și rampe</a>
+                    <a href="servicii-stalpi-grinzi-centuri.html">Stâlpi, grinzi, centuri</a>
+                    <a href="servicii-platforme-exterioare.html">Platforme exterioare</a>
+                  </div>
+                </div>
+                <div class="mega-panel" data-panel="casa-zero">
+                  <h4 class="mega-panel-title">Casă de la zero</h4>
+                  <div class="mega-links">
+                    <a href="servicii-casa-zero-proiectare-consultanta.html">Proiectare și consultanță inițială</a>
+                    <a href="servicii-casa-zero-fundatii.html">Fundații</a>
+                    <a href="servicii-casa-zero-structura-zidarie-cadre.html">Structură (zidărie / cadre)</a>
+                    <a href="servicii-casa-zero-acoperis.html">Acoperiș</a>
+                    <a href="servicii-casa-zero-tamplarie-termoizolatii.html">Tâmplărie & termoizolații</a>
+                    <a href="servicii-casa-zero-finisaje-interioare.html">Finisaje interioare</a>
+                    <a href="servicii-casa-zero-finisaje-exterioare-curte.html">Finisaje exterioare și curte</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="proiecte.html">Proiecte</a>
+        <a href="blog.html">Blog</a>
+        <a href="testimoniale.html">Testimoniale</a>
+        <a href="cariere.html">Cariere</a>
+        <a href="faq.html">Întrebări frecvente</a>
+        <a href="contact.html" class="nav-cta">Contactează-ne</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Deschide meniul">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-narrow">
+      <div class="section-header">
+        <div class="kicker">Proiecte</div>
+        <h2>Proiecte reprezentative Condru Construct.</h2>
+        <p>Imaginile sunt demonstrative (aceeași poză folosită peste tot) până când încărcăm fotografii reale cu proiectele executate.</p>
+      </div>
+    </section>
+
+    <section class="section section-narrow">
+      <div class="section-header">
+        <div class="kicker">Harta proiectelor</div>
+        <h3>Unde am lucrat în ultimii ani.</h3>
+        <p>Harta folosește OpenStreetMap + Leaflet. Apasă pe un marker sau pe un card din listă pentru detalii în panoul lateral.</p>
+      </div>
+      <div id="projects-map" class="projects-map" aria-label="Harta proiectelor Condru Construct"></div>
+      <div class="projects-map-hint" aria-hidden="true">
+        <span>🧭 Folosește filtrele de mai jos</span>
+        <span>📍 Apasă pe marker pentru detalii</span>
+        <span>🗂️ Sau selectează direct din listă</span>
+      </div>
+    </section>
+
+    <section class="section section-narrow">
+      <div class="card" id="project-filters">
+        <h3>Filtrează proiectele</h3>
+        <div class="filter-row">
+          <select id="filter-category">
+            <option value="all">Toate categoriile</option>
+            <option value="reparatii">Reparații</option>
+            <option value="demolare">Demolare</option>
+            <option value="betonare">Betonare</option>
+            <option value="casa-zero">Casă de la zero</option>
+          </select>
+          <select id="filter-location">
+            <option value="all">Toate locațiile</option>
+            <option value="Chisinau">Chișinău</option>
+            <option value="Balti">Bălți</option>
+            <option value="Ialoveni">Ialoveni</option>
+            <option value="Orhei">Orhei</option>
+            <option value="Cahul">Cahul</option>
+            <option value="Stauceni">Stăuceni</option>
+            <option value="Durlesti">Durlești</option>
+          </select>
+          <select id="filter-year">
+            <option value="all">Toți anii</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+          </select>
+        </div>
+        <p class="form-help" style="margin-top:0.6rem;">Filtrele sunt demo (front-end). În varianta finală pot fi conectate la un sistem real de administrare a proiectelor.</p>
+      </div>
+    </section>
+
+    <section class="section section-wide">
+      <div class="grid-3" id="projects-grid"></div>
+    </section>
+
+    <section class="section section-narrow">
+      <div class="contact-strip">
+        <div>
+          <h3>Ai un proiect similar?</h3>
+          <p>Spune-ne ce vrei să faci (tip lucrare, locație, suprafață) și îți trimitem o estimare inițială.</p>
+        </div>
+        <div>
+          <form>
+            <div>
+              <input type="text" placeholder="Nume și prenume">
+            </div>
+            <div>
+              <input type="tel" placeholder="Telefon pentru contact">
+            </div>
+            <div class="full">
+              <textarea placeholder="Tip lucrare, locație, suprafață estimată, termen dorit."></textarea>
+            </div>
+            <div class="full">
+              <button type="button" class="btn btn-accent">Cere o estimare pentru lucrarea ta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-mark">CC</div>
+          <div>
+            <div class="logo-text-main" style="color:#e5e7eb;">Condru Construct</div>
+            <div class="logo-text-sub" style="color:#9ca3af;">Construcții • Demolări • Renovări</div>
+          </div>
+        </div>
+        <p style="margin-top:0.7rem; color:#9ca3af;">Firmă de construcții din Moldova, specializată în proiecte complete: de la
+          demolare și pregătire teren până la construcție, renovare și lucrări exterioare.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Meniu</strong>
+        <a href="index.html">Acasă</a>
+        <a href="despre.html">Despre noi</a>
+        <a href="servicii.html">Servicii</a>
+        <a href="proiecte.html">Proiecte</a>
+        <a href="blog.html">Blog</a>
+        <a href="testimoniale.html">Testimoniale</a>
+        <a href="cariere.html">Cariere</a>
+        <a href="faq.html">Întrebări frecvente</a>
+        <a href="contact.html">Contacte</a>
+      </div>
+      <div class="footer-newsletter">
+        <strong>Contact & newsletter</strong>
+        <div>Tel: +373 68 431 905</div>
+        <div>Email: condru01@gmail.com</div>
+        <div style="margin-top:0.5rem;">Program lucru: Luni–Vineri, 08:00–18:00</div>
+        <form id="newsletter-form" style="margin-top:0.7rem; grid-template-columns:1fr;">
+          <input type="email" name="email" placeholder="Email pentru newsletter">
+          <button type="submit" class="btn btn-outline" style="margin-top:0.4rem;">Abonare</button>
+        </form>
+        <div id="newsletter-msg" class="form-success"></div>
+      </div>
+      <div class="footer-bottom" style="grid-column:1/-1;">
+        <div>© <span id="year"></span> Condru Construct. Toate drepturile rezervate.</div>
+        <div class="footer-social">
+          <a href="#">FB</a>
+          <a href="#">IG</a>
+          <a href="#">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="quick-contact">
+  <button id="quick-contact-toggle">Contact rapid</button>
+  <div class="quick-contact-panel" id="quick-contact-panel">
+    <a href="tel:+37368431905">📞 Apel telefonic direct</a>
+    <a href="#">💬 WhatsApp (de configurat)</a>
+    <a href="#">💬 Viber (de configurat)</a>
+    <a href="#">💬 Telegram (de configurat)</a>
+  </div>
+</div>
+
+<div class="chat-widget">
+  <button class="chat-widget-toggle" id="chat-widget-toggle">Chat online (demo)</button>
+  <div class="chat-widget-panel" id="chat-widget-panel">
+    <form id="chat-widget-form">
+      <div class="form-help">Trimite un mesaj rapid. În varianta finală, chatul va fi legat la un operator.</div>
+      <textarea placeholder="Mesajul tău"></textarea>
+      <button type="submit" class="btn btn-primary">Trimite</button>
+    </form>
+  </div>
+</div>
+
+<div id="project-panel" class="project-panel" aria-hidden="true">
+  <button class="project-panel-overlay" type="button" aria-label="Închide panoul"></button>
+  <aside class="project-panel-content" role="dialog" aria-modal="false" aria-labelledby="project-panel-title" tabindex="-1">
+    <button class="project-panel-close" type="button" aria-label="Închide">×</button>
+    <div class="project-panel-body"></div>
+  </aside>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script src="main.js"></script>
+</body>
+</html>
