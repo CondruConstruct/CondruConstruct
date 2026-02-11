@@ -795,6 +795,26 @@
       premium: 'Nivel premium'
     };
 
+    const formatNumber = (value, currency) => {
+      const options = {
+        'EUR': { maximumFractionDigits: value % 1 === 0 ? 0 : 2 },
+        'MDL': { maximumFractionDigits: 0 }
+      };
+      return value.toLocaleString('ro-RO', options[currency] || options.MDL);
+    };
+
+    const formatRange = (min, max, currency) => {
+      const minStr = formatNumber(min, currency);
+      const maxStr = formatNumber(max, currency);
+      const label = currency === 'EUR' ? 'EUR/m²' : 'MDL/m²';
+      if (currency === 'EUR') {
+        const convertedMin = Math.round(min * 20);
+        const convertedMax = Math.round(max * 20);
+        return `${minStr} – ${maxStr} ${label} (≈ ${formatNumber(convertedMin, 'MDL')} – ${formatNumber(convertedMax, 'MDL')} MDL/m²)`;
+      }
+      return `${minStr} – ${maxStr} ${label} (≈ ${formatNumber(min * 0.05, 'EUR')} – ${formatNumber(max * 0.05, 'EUR')} EUR/m²)`;
+    };
+
     costForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const formData = new FormData(costForm);
@@ -814,13 +834,12 @@
 
       const estimMin = Math.round(baza * suprafata * 0.92);
       const estimMax = Math.round(baza * suprafata * 1.08);
-      const currencyLabel = pricing.currency === 'EUR' ? 'EUR/m²' : 'MDL/m²';
       const nivelText = nivelLabels[nivel] || nivelLabels.mediu;
 
       if (resultEl) {
         const lines = [
           `<strong>${pricing.label}</strong> · ${nivelText}`,
-          `Estimare orientativă: ${estimMin.toLocaleString('ro-RO')} – ${estimMax.toLocaleString('ro-RO')} ${currencyLabel}.`,
+          `Estimare orientativă: ${formatRange(estimMin, estimMax, pricing.currency)}`,
           'Prețul afișat nu reflectă situația reală completă și poate varia foarte mult; necesită consultanță gratuită și analiza proiectului.',
           'Contactează-ne și îți dăm o ofertă personalizată în funcție de materiale, termene și complexitate.'
         ];
